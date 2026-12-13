@@ -1,0 +1,39 @@
+starting-balance: 1000
+starting-shards: 0
+currency-symbol: "$"
+shards-name: "shards"
+
+# /sell: if an item has no price in sell.yml, it sells for (its shop buy price * sell-fraction)
+sell-fraction: 0.5
+
+# /sell accepts EVERY item. Items with no price in sell.yml sell for this much each (0 = can't be sold).
+default-sell-price: 1
+
+# Hover tooltip: shows the sell price on every item (inventory, chests, /sell...).
+# Needs the PacketEvents plugin. Only the client's view changes, the real items are untouched.
+# Placeholders: %price% (one item), %amount% and %total% (whole stack).
+sell-tooltip:
+  enabled: true
+  show-stack-total: true
+  line: "<gray>Sell price: <green>%price%"
+  stack-line: "<gray>Stack of %amount%: <green>%total%"
+
+auction:
+  tax: 0.05            # % taken from the seller when an item sells (0.05 = 5%)
+  duration-hours: 48   # listings expire after this long (owner can still take the item back)
+  max-listings: 10     # per player
+
+# Combat log: hitting / being hit by a player tags both for 'seconds'.
+# Logging out while tagged kills the player. Tagged players can't use blocked commands or buy from /shop.
+# Give shop.combat.bypass to staff who should be exempt.
+combat:
+  enabled: true
+  seconds: 20
+  kill-on-logout: true
+  blocked-commands: [tpa, tpahere, tpaccept, tpyes, rtp, randomtp]
+
+# Online players get shards automatically
+shard-reward:
+  enabled: true
+  amount: 1
+  interval-minutes: 3

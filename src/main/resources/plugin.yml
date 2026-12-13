@@ -1,0 +1,37 @@
+name: ShopPlugin
+version: 1.7.0
+main: me.shop.ShopPlugin
+api-version: '26.3'
+description: GUI shop with money and shards
+softdepend: [PlaceholderAPI, packetevents]
+commands:
+  shop:
+    description: Open the shop
+    usage: /shop
+  balance:
+    description: Show your money and shards
+    aliases: [bal, money, shards]
+    usage: /balance [player]
+  pay:
+    description: Send money to a player
+    usage: /pay <player> <amount>
+  eco:
+    description: Admin economy command
+    usage: /eco <give|take|set> <player> <amount> [money|shards]
+    permission: shop.admin
+  giveshards:
+    description: Give yourself (or another player) shards
+    usage: /giveshards <amount> [player]
+    permission: shop.admin
+  sell:
+    description: Open the sell GUI
+    usage: /sell
+  ah:
+    description: Auction house
+    aliases: [auction, auctionhouse]
+    usage: /ah [sell <price>|mine]
+permissions:
+  shop.admin:
+    default: op
+  shop.combat.bypass:
+    default: false

@@ -1,0 +1,196 @@
+# Item formats:
+#   MATERIAL: 5                      -> costs 5 money
+#   some_name:                       -> full format
+#     material: SPAWNER
+#     entity: ZOMBIE                 -> only for SPAWNER
+#     name: "<green>Zombie Spawner"  -> optional
+#     money: 50000                   -> optional price in money
+#     shards: 100                    -> optional price in shards
+#                                       if BOTH money and shards are set the player pays with ONE of them:
+#                                       left click = money, right click = shards (buys 1 item)
+#     give-shards: 50                -> instead of an item, gives the player shards (pay with money)
+# Max 18 categories in the main menu and 18 items per category.
+main-title: "Shop"
+
+categories:
+  shards:
+    title: "shard - shop"
+    icon: AMETHYST_SHARD
+    name: "<light_purple>Shards"
+    items:
+      pack_10:
+        material: AMETHYST_SHARD
+        name: "<light_purple>10 Shards"
+        give-shards: 10
+        money: 10000
+      pack_50:
+        material: AMETHYST_CLUSTER
+        name: "<light_purple>50 Shards"
+        give-shards: 50
+        money: 45000
+      pack_100:
+        material: BUDDING_AMETHYST
+        name: "<light_purple>100 Shards"
+        give-shards: 100
+        money: 85000
+
+  spawners:
+    title: "spawners - shop"
+    icon: SPAWNER
+    name: "<gold>Spawners"
+    items:
+      zombie:
+        material: SPAWNER
+        entity: ZOMBIE
+        money: 50000
+        shards: 50
+      skeleton:
+        material: SPAWNER
+        entity: SKELETON
+        money: 75000
+        shards: 75
+      spider:
+        material: SPAWNER
+        entity: SPIDER
+        money: 60000
+        shards: 60
+      creeper:
+        material: SPAWNER
+        entity: CREEPER
+        money: 100000
+        shards: 100
+      blaze:
+        material: SPAWNER
+        entity: BLAZE
+        money: 150000
+        shards: 150
+      iron_golem:
+        material: SPAWNER
+        entity: IRON_GOLEM
+        money: 300000
+        shards: 300
+
+  food:
+    title: "food - shop"
+    icon: COOKED_BEEF
+    name: "<green>Food"
+    items:
+      BAKED_POTATO: 5
+      SWEET_BERRIES: 3
+      MELON_SLICE: 2
+      CARROT: 3
+      APPLE: 4
+      COOKED_CHICKEN: 8
+      COOKED_BEEF: 10
+      GOLDEN_CARROT: 15
+      GOLDEN_APPLE: 100
+
+  gear:
+    title: "gear - shop"
+    icon: TOTEM_OF_UNDYING
+    name: "<aqua>Gear"
+    items:
+      OBSIDIAN: 20
+      CRYING_OBSIDIAN: 40
+      GLOWSTONE: 10
+      TOTEM_OF_UNDYING: 500
+      ENDER_PEARL: 30
+      GOLDEN_APPLE: 100
+      EXPERIENCE_BOTTLE: 25
+
+  nether:
+    title: "shop - nether"
+    icon: NETHERRACK
+    name: "<red>Nether"
+    items:
+      BLAZE_ROD: 20
+      NETHER_WART: 8
+      GLOWSTONE_DUST: 4
+      MAGMA_CREAM: 15
+      QUARTZ: 5
+      SOUL_SAND: 6
+      MAGMA_BLOCK: 8
+      OBSIDIAN: 20
+
+  end:
+    title: "shop - end"
+    icon: END_STONE
+    name: "<light_purple>End"
+    items:
+      ENDER_CHEST: 200
+      ENDER_PEARL: 30
+      END_STONE: 3
+      END_ROD: 10
+      CHORUS_FRUIT: 6
+      POPPED_CHORUS_FRUIT: 8
+      PURPUR_BLOCK: 5
+      SHULKER_SHELL: 250
+
+  building:
+    title: "building - shop"
+    icon: STONE_BRICKS
+    name: "<gray>Building"
+    items:
+      STONE: 2
+      COBBLESTONE: 2
+      STONE_BRICKS: 4
+      SMOOTH_STONE: 4
+      SANDSTONE: 4
+      DEEPSLATE_BRICKS: 6
+      BRICKS: 8
+      PRISMARINE: 10
+      QUARTZ_BLOCK: 20
+
+  wood:
+    title: "wood - shop"
+    icon: OAK_LOG
+    name: "<gold>Wood"
+    items:
+      OAK_LOG: 6
+      SPRUCE_LOG: 6
+      BIRCH_LOG: 6
+      JUNGLE_LOG: 6
+      ACACIA_LOG: 6
+      DARK_OAK_LOG: 6
+      CHERRY_LOG: 6
+      MANGROVE_LOG: 6
+      BAMBOO_BLOCK: 4
+
+  decor:
+    title: "decor - shop"
+    icon: WHITE_CONCRETE
+    name: "<white>Decor"
+    items:
+      GLASS: 4
+      TINTED_GLASS: 20
+      WHITE_CONCRETE: 6
+      WHITE_TERRACOTTA: 5
+      WHITE_WOOL: 8
+      CLAY: 8
+      LANTERN: 15
+      SEA_LANTERN: 25
+      BOOKSHELF: 40
+
+  redstone:
+    title: "redstone - shop"
+    icon: REDSTONE
+    name: "<red>Redstone"
+    items:
+      REDSTONE: 4
+      REDSTONE_BLOCK: 36
+      REDSTONE_TORCH: 6
+      REPEATER: 12
+      COMPARATOR: 25
+      PISTON: 20
+      STICKY_PISTON: 30
+      OBSERVER: 25
+      HOPPER: 40
+      DISPENSER: 20
+      DROPPER: 15
+      LEVER: 3
+      STONE_BUTTON: 2
+      TARGET: 20
+      DAYLIGHT_DETECTOR: 30
+      REDSTONE_LAMP: 25
+      SLIME_BLOCK: 80
+      TNT: 40
