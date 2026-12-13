@@ -31,15 +31,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Adds a "Sell price" line to the hover tooltip of every item the player sees.
- * <p>
- * It only edits the packets sent to the client, so the real items never change (no stacking
- * problems, nothing leaks into chests). Needs the PacketEvents plugin on the server.
- * <p>
- * Items in the plugin's own shop / auction menus are left alone, because those already show
- * their own prices. The player's inventory part of those menus still gets the line.
- */
 public class PriceTooltip extends PacketListenerAbstract implements Listener {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
@@ -49,9 +40,7 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
     private final String lineFormat;
     private final String stackFormat;
 
-    /** player -> size of the top inventory of a shop/auction menu they have open (skipped slots). */
     private final Map<UUID, Integer> protectedTop = new ConcurrentHashMap<>();
-    /** item key ("diamond") -> Material, so we don't parse names for every slot of every packet. */
     private final Map<String, Material> materials = new ConcurrentHashMap<>();
 
     public PriceTooltip(ShopPlugin plugin) {
@@ -66,8 +55,6 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         PacketEvents.getAPI().getEventManager().registerListener(this);
     }
-
-    // ---- track which menu a player has open (main thread) ----
 
     @EventHandler
     public void onOpen(InventoryOpenEvent e) {
@@ -88,8 +75,6 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
     public void onQuit(PlayerQuitEvent e) {
         protectedTop.remove(e.getPlayer().getUniqueId());
     }
-
-    // ---- packets (netty thread) ----
 
     @Override
     public void onPacketSend(PacketSendEvent event) {
@@ -124,7 +109,6 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
         }
     }
 
-    /** Window 0 is the player's own inventory; negative ids are the cursor / legacy inventory updates. */
     private int skippedTop(PacketSendEvent event, int windowId) {
         if (windowId <= 0) return 0;
         if (!(event.getPlayer() instanceof Player p)) return 0;
@@ -135,7 +119,6 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
         return windowId > 0 && slot >= 0 && slot < skippedTop(event, windowId);
     }
 
-    /** Appends the price lines to this item (a decoded copy owned by the packet). True if changed. */
     private boolean addLine(ItemStack item) {
         if (item == null || item.isEmpty()) return false;
 
@@ -170,9 +153,8 @@ public class PriceTooltip extends PacketListenerAbstract implements Listener {
         return cached == Material.AIR ? null : cached;
     }
 
-    /** MiniMessage -> JSON -> PacketEvents' own component type (safe whether or not adventure is relocated). */
     private static Component toPacketComponent(String mini) {
         net.kyori.adventure.text.Component c = MM.deserialize(mini).decoration(TextDecoration.ITALIC, false);
-        return AdventureSerializer.fromJson(GsonComponentSerializer.gson().serialize(c));
+        return AdventureSerializer.serializer().fromJson(GsonComponentSerializer.gson().serialize(c));
     }
 }
